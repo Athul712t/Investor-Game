@@ -306,11 +306,15 @@ class _CoinSortPuzzleState extends State<CoinSortPuzzle> with SingleTickerProvid
 /// Board geometry for a given size and jar count (one row up to 6 jars, else two).
 class _Geo {
   _Geo(Size size, int jars) {
-    final rows = jars <= 6 ? 1 : 2;
-    final perRow = (jars / rows).ceil();
-    final byW = (size.width - 24) / (perRow * 1.3 + (perRow - 1) * 0.28);
-    final byH = (size.height - 8) / (rows * 4.5);
-    d = min(64.0, min(byW, byH));
+    // Pick the row count (1 to 3) that allows the biggest coins; fewer rows win ties.
+    var rows = 1, perRow = jars;
+    var best = 0.0;
+    for (var r = 1; r <= 3; r++) {
+      final n = (jars / r).ceil();
+      final fit = min(64.0, min((size.width - 24) / (n * 1.3 + (n - 1) * 0.28), (size.height - 8) / (r * 4.5)));
+      if (fit > best * 1.25) (rows, perRow, best) = (r, n, fit);
+    }
+    d = best;
     pitch = d * 0.62;
     jw = d * 1.3;
     jh = pitch * jarCapacity + d * 0.5;
