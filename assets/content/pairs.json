@@ -1,0 +1,10 @@
+{"pairs":[
+  {"term":"NAV","meaning":"Price of one fund unit"},
+  {"term":"SIP","meaning":"A fixed amount, regularly"},
+  {"term":"AMC","meaning":"Company that runs a fund"},
+  {"term":"Units","meaning":"Your share of a fund"},
+  {"term":"Expense ratio","meaning":"Yearly cost of the fund"},
+  {"term":"Exit load","meaning":"Fee for leaving early"},
+  {"term":"Riskometer","meaning":"Shows a fund's risk level"},
+  {"term":"Inflation","meaning":"Prices rising over time"}
+]}

@@ -121,6 +121,9 @@ void main() {
         pawn: 'red',
         notify: true,
         playHours: List.generate(24, (i) => i),
+        puzzleStars: {
+          'coin_sort': [3, 2, 0, 1],
+        },
       ),
     );
     final saved = c.read(profileProvider).toJson();
@@ -137,6 +140,9 @@ void main() {
     expect(p.townDecor, {'tree'});
     expect((p.pawn, p.notify), ('red', true));
     expect(p.hours[23], 23);
+    expect(p.puzzleStars, {
+      'coin_sort': [3, 2, 0, 1],
+    });
     expect(p.quests['ids'], ['a', 'b', 'c']);
   });
 }

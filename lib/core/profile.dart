@@ -40,6 +40,7 @@ class Profile {
     this.pawn = '',
     this.notify = false,
     this.playHours = const [],
+    this.puzzleStars = const {},
   }) : _reelMix = reelMix;
 
   final String name;
@@ -71,6 +72,7 @@ class Profile {
   final String pawn; // equipped story pawn id ('' = default)
   final bool notify; // opted in to the daily reminder
   final List<int> playHours; // 24 counters, activity per hour of day (empty = none yet)
+  final Map<String, List<int>> puzzleStars; // puzzleId -> stars per level, index 0 = level 1, 0 = not cleared yet
 
   /// Today's counters (zeros if the saved ones are from another day).
   DayStats statsFor(String today) => DayStats.of(dayStats, today);
@@ -121,6 +123,7 @@ class Profile {
     String? pawn,
     bool? notify,
     List<int>? playHours,
+    Map<String, List<int>>? puzzleStars,
   }) => Profile(
     name: name ?? this.name,
     xp: xp ?? this.xp,
@@ -151,6 +154,7 @@ class Profile {
     pawn: pawn ?? this.pawn,
     notify: notify ?? this.notify,
     playHours: playHours ?? this.playHours,
+    puzzleStars: puzzleStars ?? this.puzzleStars,
   );
 
   Map<String, Object?> toJson() => {
@@ -183,6 +187,7 @@ class Profile {
     'pawn': pawn,
     'notify': notify,
     'playHours': playHours,
+    'puzzleStars': puzzleStars,
   };
 
   factory Profile.fromJson(Map<String, Object?> j) => Profile(
@@ -215,6 +220,10 @@ class Profile {
     pawn: (j['pawn'] ?? '') as String,
     notify: (j['notify'] ?? false) as bool,
     playHours: [...?(j['playHours'] as List?)?.cast<int>()],
+    puzzleStars: {
+      for (final e in ((j['puzzleStars'] as Map?) ?? const {}).entries)
+        e.key as String: [...(e.value as List).cast<int>()],
+    },
   );
 }
 
