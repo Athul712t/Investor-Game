@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:investor_game/core/theme.dart';
 import 'package:investor_game/features/puzzles/puzzle_types.dart';
+import 'package:investor_game/features/puzzles/unblock/unblock_levels.dart';
 import 'package:investor_game/features/puzzles/unblock/unblock_logic.dart';
 import 'package:investor_game/features/puzzles/unblock/unblock_puzzle.dart';
 
@@ -10,6 +11,7 @@ void main() {
   final lv = UnblockLevel.forLevel(level, puzzleSeed('unblock', level));
 
   Future<(PuzzleController, List<PuzzleOutcome>, Offset)> pump(WidgetTester t, {double scale = 1}) async {
+    await t.runAsync(UnblockLevels.load); // the board builds from the precomputed asset
     final ctl = PuzzleController();
     final out = <PuzzleOutcome>[];
     await t.pumpWidget(
