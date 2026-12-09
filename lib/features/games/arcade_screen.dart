@@ -6,6 +6,7 @@ import '../../core/profile.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../home_hub/board_tile.dart';
+import '../puzzles/puzzle_shelf.dart';
 import '_shared/games_registry.dart';
 
 /// The game featured on [day]: rotates through the shelf, the same for everyone that date.
@@ -32,6 +33,8 @@ class ArcadeScreen extends ConsumerWidget {
         const SizedBox(height: AppSpace.md),
         PopIn.at(0, _Featured(g: pick, best: scores[pick.id] ?? 0, claimed: claimed, onTap: () => play(pick))),
         const SizedBox(height: AppSpace.lg),
+        const PuzzleShelf(popFrom: 1),
+        const SizedBox(height: AppSpace.md),
         Text('All games', style: context.text.titleLarge),
         const SizedBox(height: AppSpace.sm),
         for (var r = 0; r < games.length; r += 2)

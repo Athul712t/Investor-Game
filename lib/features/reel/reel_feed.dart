@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/content_repo.dart';
 import '../../core/profile.dart';
 import '../games/_shared/games_registry.dart';
+import '../puzzles/puzzle_registry.dart';
 import 'reel_extra.dart';
 import 'reel_item.dart';
 import 'reel_sequencer.dart';
@@ -40,7 +41,8 @@ final reelFeedProvider = FutureProvider.autoDispose<ReelFeed>((ref) async {
   return ReelSequencer(
     lessons: content.lessons,
     extra: extra,
-    gameIds: games.map((g) => g.id).toList(),
+    // Puzzles are games here: they share the games' share of the mix and its no-repeat rule.
+    gameIds: [...games.map((g) => g.id), ...puzzles.map((p) => p.id)],
     rng: Random(),
     cursor: saved.isEmpty ? null : ReelCursor.fromJson(saved),
     gameShare: ReelMix.shareOf(profile.reelMix),
