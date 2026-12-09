@@ -9,6 +9,7 @@ import 'package:flutter/scheduler.dart';
 import '../../../core/sfx.dart';
 import '../../../core/theme.dart';
 import '../puzzle_types.dart';
+import 'unblock_levels.dart';
 import 'unblock_logic.dart';
 
 /// Unblock the Vault: slide blocks along their lanes until the gold bar can leave through the exit.
@@ -30,6 +31,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   static const _frame = 14.0;
 
   late UnblockLevel _lv;
+  bool _ready = false; // false only while the precomputed levels asset is still loading (a frame or two)
   late List<int> _pos;
   late List<double> _vis, _vel, _tgt;
   final _hist = <List<int>>[];
@@ -51,8 +53,17 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    _load();
     _wire();
+    if (UnblockLevels.ready) {
+      _load();
+      _ready = true;
+    } else {
+      UnblockLevels.load().then((_) {
+        if (!mounted) return;
+        _load();
+        setState(() => _ready = true);
+      });
+    }
     _ticker.muted = !widget.level.active;
   }
 
@@ -63,7 +74,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   }
 
   void _load() {
-    _lv = UnblockLevel.forLevel(widget.level.level, widget.level.seed);
+    _lv = UnblockLevels.forLevel(widget.level.level, widget.level.seed);
     _pos = List.of(_lv.start);
     _vis = [for (final p in _pos) p.toDouble()];
     _tgt = List.of(_vis);
@@ -86,7 +97,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   void didUpdateWidget(UnblockPuzzle old) {
     super.didUpdateWidget(old);
     if (old.level.controller != _ctl) _wire();
-    if (old.level.level != widget.level.level || old.level.puzzleId != widget.level.puzzleId) {
+    if (_ready && (old.level.level != widget.level.level || old.level.puzzleId != widget.level.puzzleId)) {
       _load();
       _repaint.ping();
     }
@@ -213,6 +224,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   }
 
   void _undo() {
+    if (!_ready) return;
     if (_won || _hist.isEmpty) return;
     _drag = -1;
     _pos = _hist.removeLast();
@@ -228,6 +240,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   }
 
   void _restart() {
+    if (!_ready) return;
     _doneTimer?.cancel();
     _drag = -1;
     _pos = List.of(_lv.start);
@@ -244,7 +257,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
 
   /// Re-runs the search from the current board and points at the first slide of an optimal solution.
   void _showHint() {
-    if (_won) return;
+    if (!_ready || _won) return;
     final path = solve(_lv.blocks, _pos, cap: 80000);
     _hint = (path == null || path.isEmpty) ? null : path.first;
     _noHint = _hint == null;
@@ -256,6 +269,7 @@ class _UnblockPuzzleState extends State<UnblockPuzzle> with SingleTickerProvider
   @override
   Widget build(BuildContext context) {
     _reduce = context.reduceMotion;
+    if (!_ready) return const Center(child: _SettingUp());
     return LayoutBuilder(
       builder: (context, box) {
         final pad = _frame + 8;
@@ -513,4 +527,16 @@ class _VaultPainter extends CustomPainter {
 
   @override
   bool shouldRebuildSemantics(_VaultPainter old) => old._ver != _ver;
+}
+
+/// Static card shown for a frame or two while the level asset loads (no animation, nothing keeps running).
+class _SettingUp extends StatelessWidget {
+  const _SettingUp();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: AppSpace.lg, vertical: AppSpace.md),
+    decoration: pieceDecoration(),
+    child: Text('Setting up the board', style: context.text.titleMedium),
+  );
 }

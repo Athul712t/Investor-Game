@@ -9,6 +9,7 @@ import '../home_hub/board_tile.dart';
 import 'puzzle_registry.dart';
 import 'puzzle_run.dart';
 import 'puzzle_types.dart';
+import 'unblock/unblock_levels.dart';
 
 /// Arcade section: the level puzzles as a 2-column grid of tiles. [popFrom] continues the page's PopIn stagger.
 class PuzzleShelf extends ConsumerWidget {
@@ -17,6 +18,7 @@ class PuzzleShelf extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    UnblockLevels.load(); // warm the level asset so Unblock opens instantly
     final stars = ref.watch(profileProvider.select((p) => p.puzzleStars));
     final p = ref.read(profileProvider);
     return Column(

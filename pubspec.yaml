@@ -28,6 +28,7 @@ flutter:
   assets:
     - assets/content/
     - assets/sfx/
+    - assets/puzzles/
   fonts:
     - family: Baloo2
       fonts:
