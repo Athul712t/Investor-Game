@@ -268,21 +268,26 @@ class _FlipCardState extends State<_FlipCard> with TickerProviderStateMixin {
   }
 }
 
-/// Largest font size (down to 8) at which [text] wraps inside [w] x [h], at the user's text scale.
+/// Largest font size (down to 8) at which [text] wraps inside [w] x [h] without splitting a word, at the user's text scale.
 double _fit(String text, TextStyle style, TextScaler scaler, double w, double h, double max) {
-  for (var s = max; s > 8; s -= 1) {
+  final longest = text.split(' ').reduce((a, b) => a.length >= b.length ? a : b);
+  double measure(String t, double s, double maxWidth, {bool height = false}) {
     final p = TextPainter(
       text: TextSpan(
-        text: text,
+        text: t,
         style: style.copyWith(fontSize: s),
       ),
       textAlign: TextAlign.center,
       textDirection: TextDirection.ltr,
       textScaler: scaler,
-    )..layout(maxWidth: w);
-    final fits = p.height <= h && p.computeLineMetrics().every((m) => m.width <= w + 0.5);
+    )..layout(maxWidth: maxWidth);
+    final v = height ? p.height : p.width;
     p.dispose();
-    if (fits) return s;
+    return v;
+  }
+
+  for (var s = max; s > 8; s -= 1) {
+    if (measure(longest, s, double.infinity) <= w && measure(text, s, w, height: true) <= h) return s;
   }
   return 8;
 }
