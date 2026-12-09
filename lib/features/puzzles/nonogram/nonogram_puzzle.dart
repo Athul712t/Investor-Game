@@ -230,7 +230,7 @@ class _NonogramPuzzleState extends State<NonogramPuzzle> with SingleTickerProvid
     final n = data.n;
     var best = _Layout(20, 10, 40, 40);
     for (var c = 60.0; c >= 20; c -= 1) {
-      final fs = (c * 0.46).clamp(10.0, 17.0);
+      final fs = (c * 0.5).clamp(10.0, 20.0);
       double rowW = 0, colH = 0;
       for (final cl in data.rowClues) {
         var w = 0.0;
