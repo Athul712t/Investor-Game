@@ -25,24 +25,9 @@ Future<PuzzleController> _pump(WidgetTester t, int level, List<PuzzleOutcome> ou
   return ctl;
 }
 
-/// Taps the centre of cell [i], using the painted board's geometry (board is centred, clues take the top-left).
 Offset _cellCentre(WidgetTester t, NonogramData d, int i) {
-  final box = t.getRect(find.byType(CustomPaint).last);
-  // The cell size and clue band are private; recover them from the board size: size = clue + cell * n + depth.
-  final n = d.n;
-  final cell = _cell(box.size, n);
-  final clue = box.size.width - AppSpace.depth - cell * n;
-  final clueH = box.size.height - AppSpace.depth - cell * n;
-  return box.topLeft + Offset(clue + (i % n + 0.5) * cell, clueH + (i ~/ n + 0.5) * cell);
-}
-
-// Cell sizes are integers; pick the one consistent with both clue bands being small and positive.
-double _cell(Size s, int n) {
-  for (var c = 60.0; c >= 20; c--) {
-    final w = s.width - AppSpace.depth - c * n, h = s.height - AppSpace.depth - c * n;
-    if (w > 4 && w < 140 && h > 4 && h < 140) return c;
-  }
-  return 20;
+  final box = t.getRect(find.byType(CustomPaint).last), g = debugGridRect, c = g.width / d.n;
+  return box.topLeft + g.topLeft + Offset((i % d.n + 0.5) * c, (i ~/ d.n + 0.5) * c);
 }
 
 void main() {
@@ -52,7 +37,7 @@ void main() {
     final r = t.getRect(find.byType(CustomPaint).last);
     expect(r.width, lessThanOrEqualTo(360));
     expect(r.height, lessThanOrEqualTo(400));
-    expect(_cell(r.size, 10), greaterThanOrEqualTo(24));
+    expect(debugGridRect.width / 10, greaterThanOrEqualTo(24));
   });
 
   testWidgets('tapping the picture solves once; undo and restart behave', (t) async {

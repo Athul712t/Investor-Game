@@ -18,6 +18,10 @@ class NonogramPuzzle extends StatefulWidget {
   State<NonogramPuzzle> createState() => _NonogramPuzzleState();
 }
 
+/// Grid rectangle in the board canvas, for tests only.
+@visibleForTesting
+Rect debugGridRect = Rect.zero;
+
 class _Layout {
   _Layout(this.cell, this.fs, this.clueW, this.clueH);
   final double cell, fs, clueW, clueH;
@@ -261,6 +265,7 @@ class _NonogramPuzzleState extends State<NonogramPuzzle> with SingleTickerProvid
           _lay = _layout(area, scaler);
         }
         final l = _lay!, n = data.n;
+        debugGridRect = Rect.fromLTWH(l.clueW, l.clueH, l.cell * n, l.cell * n);
         final size = Size(l.clueW + l.cell * n + AppSpace.depth, l.clueH + l.cell * n + AppSpace.depth);
         final filled = grid.where((g) => g == cellFill).length;
         return Center(
