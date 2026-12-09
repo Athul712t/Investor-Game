@@ -171,8 +171,8 @@ List<Pour>? solve(Jars start, {int maxStates = 20000}) {
         final child = _Node(next, n, (a, b), n.g + 1, n.g + 1 + 1.5 * _heuristic(next));
         if (isSolved(next)) {
           final path = <Pour>[];
-          for (_Node? c = child; c?.move != null; c = c!.parent) {
-            path.add(c!.move!);
+          for (_Node c = child; c.parent != null; c = c.parent!) {
+            path.add(c.move!);
           }
           return path.reversed.toList();
         }
