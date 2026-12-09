@@ -89,6 +89,16 @@ Report: Coin Merge slowed down from about ₹256 and nearly stopped at ₹512.
 - [x] Profile > **Reel mode** slider with 5 stops: Games only, Mostly games, Even mix, Mostly learning, Learning only. Games only also removes quiz chips inside games; Learning only serves no games. Applies the next time the reel opens.
 - Not done: a 60 second cap for the older endless games (Bull Run, Candle Hop, Sky Stack) in the reel.
 
+## v1.6.0 "Win Every Level" ✔ (spec: [PUZZLES.md](PUZZLES.md))
+
+Level puzzles where every level can be won: no lives, no fail state, free undo and hints, stars for neat play (hints never cost stars). Levels take about 30 to 90 seconds; difficulty rises gently and plateaus around level 30.
+- [x] **Coin Sort** (pour coins until each jar is one colour), **Unblock the Vault** (slide blocks, free the gold bar), **Link the Dots** (join pairs without crossing), **Mini Sudoku** (4x4 then 6x6 with painted symbols), **Tiny Nonogram** (5x5 to 10x10), **Pair Up** (term and meaning memory match, 60 pairs).
+- [x] Every generated level is solvable by construction or by a solver, tested for levels 1 to 60.
+- [x] Shared level screen with Moves, Undo, Hint, Restart, a win screen with stars and rewards, a levels sheet, progress saved per puzzle.
+- [x] Arcade tab gets a **Puzzles** shelf; puzzles also appear as cards in the **Reel** (the player's next level, with a quiet Skip after 2 minutes so the reel never stalls).
+- Rewards: first clear of a level pays coins (6 + 2 per star) and XP; replays pay a little XP only. Puzzles count as games played for daily quests.
+- Known gaps: puzzles have no Hindi or education tie-ins beyond Pair Up vocabulary; Unblock title is shortened in the header on narrow phones; the reel Skip leaves the level unsolved on purpose.
+
 ## v1.5.0 "The Loop" ✔ (spec: [V15_LOOP.md](V15_LOOP.md))
 
 - [x] **Daily quests**: three a day (easy, medium, hard) from today's counters; claiming all three grants a silver chest.
@@ -102,7 +112,7 @@ Report: Coin Merge slowed down from about ₹256 and nearly stopped at ₹512.
 - Fixes from the integration pass: double-tap double-charge in the shop and streak freeze, chest reveal without a grant, second chance counted as two games, hidden tabs still animating, Learn layout at large text.
 - Known gaps: the repair offer appears after the first activity of the day, not on app open; the "Fund Manager" card emoji is blank on the web build only (a font gap); 60 second cap for the older endless games in the reel is still not built.
 
-## v1.6 "Together" ○ (social and trust)
+## v1.7 "Together" ○ (social and trust)
 
 - [ ] Google sign-in, progress moves between devices. Move to the Firebase SDKs.
 - [ ] Cloud Functions validate game results and own XP and coins.
@@ -110,7 +120,7 @@ Report: Coin Merge slowed down from about ₹256 and nearly stopped at ₹512.
 - [ ] Friend codes, friend leaderboard, async challenges with the same seed.
 - [ ] Share cards (image) for chapter completions and bests.
 
-## v1.7 "More to Learn" ○ (content depth)
+## v1.8 "More to Learn" ○ (content depth)
 
 - [ ] Story chapters 4 to 8: reading the label (costs, direct vs regular), storm season (volatility), goal quest (asset allocation), tax basics, the final portfolio.
 - [ ] Five new modules: costs and loads, risk and volatility, goals and allocation, taxation basics, reading a factsheet.
