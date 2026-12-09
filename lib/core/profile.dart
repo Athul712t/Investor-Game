@@ -348,6 +348,22 @@ class ProfileController extends Notifier<Profile> {
     return isBest;
   }
 
+  /// A puzzle [level] (1-based) was cleared with [stars]. Keeps the best stars per level and pays: the first clear
+  /// gives 6 + 2 per star coins and 8 XP, a replay 2 XP and no coins (no farming). Counts as a game played, and a
+  /// new highest level as a personal best. Returns what was paid.
+  ({int coins, int xp}) recordPuzzle(String puzzleId, int level, int stars, {int durationMs = 0}) {
+    final list = [...?state.puzzleStars[puzzleId]];
+    while (list.length < level) {
+      list.add(0);
+    }
+    final first = list[level - 1] == 0;
+    if (stars > list[level - 1]) list[level - 1] = stars;
+    _set(state.copyWith(puzzleStars: {...state.puzzleStars, puzzleId: list}));
+    final coins = first ? 6 + 2 * stars : 0, xp = first ? 8 : 2;
+    recordGame(GameResult(gameId: puzzleId, score: level, durationMs: durationMs, coinsEarned: coins, xpEarned: xp));
+    return (coins: coins, xp: xp);
+  }
+
   /// Updates today's counters (they reset on a new day) and the hour-of-day activity histogram.
   void _note(DayStats Function(DayStats) f, [DateTime? now]) {
     final at = now ?? DateTime.now();

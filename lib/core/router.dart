@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/cards/album_screen.dart';
 import '../features/puzzles/puzzle_sandbox.dart';
+import '../features/puzzles/puzzle_screen.dart';
 import '../features/chests/chests_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/shop/shop_screen.dart';
@@ -35,6 +36,11 @@ final router = GoRouter(
     GoRoute(path: '/album', builder: (_, _) => const AlbumScreen()),
     GoRoute(path: '/review', builder: (_, _) => const ReviewScreen()),
     GoRoute(path: '/shop', builder: (_, _) => const ShopScreen()),
+    GoRoute(
+      path: '/puzzle/:id',
+      builder: (_, s) =>
+          PuzzleScreen(puzzleId: s.pathParameters['id']!, level: int.tryParse(s.uri.queryParameters['level'] ?? '')),
+    ),
     GoRoute(
       path: '/puzzle-sandbox/:id/:level',
       builder: (_, s) =>
