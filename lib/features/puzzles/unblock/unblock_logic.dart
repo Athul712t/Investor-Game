@@ -192,9 +192,17 @@ class UnblockLevel {
     var (blocks, pos) = _randomSolved(rng, [], [], 7 + min<int>(5, level ~/ 4));
     var reach = _analyze(blocks, pos, 12000);
     UnblockLevel? best;
-    for (var iter = 0; iter < 160; iter++) {
+    for (var iter = 0; iter < 450; iter++) {
+      if (iter % 150 == 149) {
+        // Stuck on a plateau: restart from a fresh random layout.
+        (blocks, pos) = _randomSolved(rng, [], [], 7 + min<int>(5, level ~/ 4));
+        reach = _analyze(blocks, pos, 12000);
+      }
       if (reach != null && reach.dist.reduce(max) >= lo) {
-        final cands = [for (var j = 0; j < reach.keys.length; j++) if (reach.dist[j] >= lo && reach.dist[j] <= hi) j];
+        final cands = [
+          for (var j = 0; j < reach.keys.length; j++)
+            if (reach.dist[j] >= lo && reach.dist[j] <= hi) j,
+        ];
         if (cands.isNotEmpty) {
           final j = cands[rng.nextInt(cands.length)];
           return UnblockLevel(blocks, _unkey(reach.keys[j], blocks.length), reach.dist[j]);
@@ -204,8 +212,14 @@ class UnblockLevel {
       final drop = 1 + rng.nextInt(blocks.length - 1);
       final (nb, np) = _randomSolved(
         rng,
-        [for (var i = 0; i < blocks.length; i++) if (i != drop) blocks[i]],
-        [for (var i = 0; i < pos.length; i++) if (i != drop) pos[i]],
+        [
+          for (var i = 0; i < blocks.length; i++)
+            if (i != drop) blocks[i],
+        ],
+        [
+          for (var i = 0; i < pos.length; i++)
+            if (i != drop) pos[i],
+        ],
         blocks.length - 1,
       );
       final r = _analyze(nb, np, 12000);
